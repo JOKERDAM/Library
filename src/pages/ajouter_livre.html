@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniLib - Ajouter un Livre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .bg-olive { background-color: #556B2F; }
+        .text-olive { color: #556B2F; }
+        
+        /* Style Neumorphique */
+        .neu-card {
+            background: #f0f0f0;
+            box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+        }
+
+        .neu-input {
+            background: #f0f0f0;
+            box-shadow: inset 6px 6px 12px #d1d1d1, inset -6px -6px 12px #ffffff;
+            border: none;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gray-200 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Bouton Retour -->
+    <a href="/home" class="absolute top-6 left-6 text-olive hover:text-gray-700 transition-colors flex items-center gap-2 font-bold">
+        <i class="fas fa-arrow-left"></i> Retour Dashboard
+    </a>
+
+    <div class="neu-card flex flex-col md:flex-row rounded-3xl overflow-hidden max-w-4xl w-full min-h-[600px]">
+        
+        <!-- Section Info (Gauche) -->
+        <div class="bg-olive md:w-2/5 p-10 flex flex-col items-center justify-center text-center text-white">
+            <h2 class="text-3xl font-bold mb-6">Nouvelle Acquisition</h2>
+            <p class="text-sm opacity-90 mb-8">
+                Remplissez les informations pour intégrer un nouvel ouvrage au catalogue de la bibliothèque.
+            </p>
+            <div class="bg-white/20 p-6 rounded-full">
+                <i class="fas fa-book text-5xl"></i>
+            </div>
+        </div>
+
+        <!-- Formulaire (Droite) -->
+        <div class="bg-gray-50 md:w-3/5 p-10 flex flex-col justify-center">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-black text-gray-800 mb-2 uppercase">Ajouter un Livre</h1>
+                <div class="h-1 w-12 bg-olive mx-auto rounded-full"></div>
+            </div>
+
+            <form id="form-livre" class="space-y-4">
+                <!-- ID Interne -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Numero de serie</label>
+                    <input type="text" id="id_inter" required
+                        class="neu-input w-full px-5 py-3 rounded-xl outline-none text-gray-700 focus:ring-2 focus:ring-olive/30"
+                        placeholder="Ex: L001">
+                </div>
+
+                <!-- Titre -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Titre de l'ouvrage</label>
+                    <input type="text" id="titre" required
+                        class="neu-input w-full px-5 py-3 rounded-xl outline-none text-gray-700 focus:ring-2 focus:ring-olive/30"
+                        placeholder="Le titre complet">
+                </div>
+
+                <!-- Auteur -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Auteur</label>
+                    <input type="text" id="auteur" required
+                        class="neu-input w-full px-5 py-3 rounded-xl outline-none text-gray-700 focus:ring-2 focus:ring-olive/30"
+                        placeholder="Nom de l'auteur">
+                </div>
+
+                <!-- Type / Catégorie -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Catégorie</label>
+                    <select id="type-select" required
+                        class="neu-input w-full px-5 py-3 rounded-xl outline-none text-gray-700 focus:ring-2 focus:ring-olive/30 appearance-none">
+                        <option value="">Sélectionner un type</option>
+                        <!-- Types chargés dynamiquement par JS -->
+                        <option value="NEW" class="font-bold text-olive">+ Nouveau Type...</option>
+                    </select>
+                    <input type="text" id="nouveau-type-input" 
+                        class="hidden mt-2 w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-olive" >
+
+                </div>
+
+                <!-- Champ caché pour nouveau type -->
+                <div id="container-nouveau-type" class="hidden">
+                    <label class="text-[10px] uppercase font-bold text-olive ml-2">Nom de la nouvelle catégorie</label>
+                    <input type="text" id="nouveau-type" 
+                        class="neu-input w-full px-5 py-3 rounded-xl outline-none border-2 border-olive/30 focus:border-olive"
+                        placeholder="Ex: Intelligence Artificielle">
+                </div>
+
+                <!-- URL Image -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Lien de la couverture (URL)</label>
+                    <input type="text" id="image"
+                        class="neu-input w-full px-5 py-3 rounded-xl outline-none text-gray-700 focus:ring-2 focus:ring-olive/30"
+                        placeholder="https://image-couverture.com/img.jpg">
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-olive text-white font-bold py-4 rounded-xl shadow-lg hover:opacity-95 transition-transform active:scale-95 uppercase tracking-widest mt-4">
+                    Enregistrer l'ouvrage
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script src="/src/js/add_livre.js"></script>
+</body>
+</html>

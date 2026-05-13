@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniLib - Connexion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Couleur Vert Olive personnalisée */
+        .bg-olive { background-color: #556B2F; }
+        .text-olive { color: #556B2F; }
+        .border-olive { border-color: #556B2F; }
+        
+        /* Style Neumorphisme pour les inputs comme sur l'image -Login-Form.png */
+        .neu-input {
+            background: #f0f0f0;
+            box-shadow: inset 6px 6px 12px #d1d1d1, 
+                        inset -6px -6px 12px #ffffff;
+            border: none;
+        }
+        
+        .neu-card {
+            background: #f0f0f0;
+            box-shadow: 20px 20px 60px #bebebe, 
+                        -20px -20px 60px #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-gray-200 flex items-center justify-center h-screen p-4">
+
+    <div class="neu-card flex flex-col md:flex-row rounded-3xl overflow-hidden max-w-4xl w-full h-[550px]">
+        
+        <!-- Côté Gauche : Information (Inspiré de -Login-Form.png) -->
+        <div class="bg-olive md:w-2/5 p-10 flex flex-col items-center justify-center text-center text-white">
+            <h2 class="text-3xl font-bold mb-6">Bienvenue !</h2>
+
+            <div class="space-y-4 mb-8">
+                <p class="text-sm leading-relaxed">
+                    L'accès à cette bibliothèque est réservé aux étudiants inscrits dans notre base de données.
+                </p>
+                <p class="text-xs opacity-80 italic">
+                    En cas d'oubli de vos identifiants, veuillez vous rapprocher de l'administration pour assistance.
+                </p>
+            </div>
+            <div class="bg-white/20 p-4 rounded-full">
+                <i class="fas fa-university text-5xl"></i>
+            </div>
+        </div>
+
+        <!-- Côté Droit : Formulaire -->
+        <div class="bg-gray-50 md:w-3/5 p-10 flex flex-col justify-center">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-black text-gray-800 mb-2">Se Connecter</h1>
+                <div class="h-1 w-16 bg-olive mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Message d'erreur -->
+            <div id="error-message" class="hidden mb-4 p-3 bg-red-100 text-red-700 text-xs rounded-lg border border-red-200 text-center">
+                Identifiants incorrects ou accès refusé.
+            </div>
+
+            <form id="loginForm" class="space-y-5">
+                <div class="relative">
+                    <input type="text" id="matricule" required
+                        class="neu-input w-full px-5 py-4 rounded-xl outline-none text-gray-700 placeholder-gray-400 transition-all focus:ring-2 focus:ring-olive/50"
+                        placeholder="Matricule Étudiant">
+                </div>
+
+                <div class="relative">
+                    <input type="password" id="password" required
+                        class="neu-input w-full px-5 py-4 rounded-xl outline-none text-gray-700 placeholder-gray-400 transition-all focus:ring-2 focus:ring-olive/50"
+                        placeholder="Mot de passe">
+                </div>
+
+                <div class="text-right">
+                    <a href="#" class="text-xs text-gray-400 hover:text-olive"></a>
+                </div>
+
+                <button type="submit" id="submitBtn"
+                    class="w-full bg-olive hover:opacity-90 text-white font-bold py-4 rounded-xl shadow-lg transform active:scale-95 transition-all mt-4 uppercase tracking-wider">
+                    Connexion
+                </button>
+            </form>
+
+            <p class="mt-10 text-center text-[10px] text-gray-400 uppercase tracking-widest">
+                UniLib v2.0 - Libreville, Gabon
+            </p>
+        </div>
+    </div>
+
+    <!-- Script JavaScript externe -->
+    <script src="/src/js/login.js"></script>
+</body>
+</html>

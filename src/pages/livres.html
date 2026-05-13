@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniLib - Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Empêche le navigateur de stocker la page en mémoire cache -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+
+        body { visibility: hidden; opacity: 0; }
+        
+        .bg-olive { background-color: #556B2F; }
+        .text-olive { color: #556B2F; }
+        .neu-card { background: #f0f0f0; box-shadow: 10px 10px 20px #bebebe, -10px -10px 20px #ffffff; transition: 0.3s; }
+        .neu-card:hover { transform: translateY(-5px); box-shadow: 15px 15px 30px #b1b1b1; }
+        .neu-input { background: #f0f0f0; box-shadow: inset 4px 4px 8px #d1d1d1, inset -4px -4px 8px #ffffff; border: none; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen pb-12">
+
+    <header class="p-6 flex items-center justify-between max-w-7xl mx-auto">
+        <a href="/home" class="text-olive hover:opacity-70 font-bold flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+        <h1 class="text-2xl font-black text-gray-800 uppercase tracking-tighter">Catalogue UniLib</h1>
+        <div class="w-10"></div>
+    </header>
+
+    <section class="max-w-4xl mx-auto px-6 mb-10">
+        <div class="relative mb-6 flex gap-2">
+            <div class="relative flex-grow">
+                <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="search-input" 
+                    class="neu-input w-full pl-14 pr-6 py-4 rounded-2xl outline-none text-gray-700"
+                    placeholder="Titre, auteur...">
+            </div>
+            <button id="btn-search-trigger" class="bg-olive text-white px-6 rounded-2xl font-bold shadow-lg hover:scale-105 transition-all">
+                Rechercher
+            </button>
+        </div>
+        
+        <!-- Barre de filtres par type (générée par JS) -->
+        <div id="categories-container" class="flex flex-wrap gap-3 justify-center"></div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6">
+        <div id="grid-livres" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8"></div>
+        <div id="empty-state" class="hidden text-center py-20">
+            <i class="fas fa-book-open text-gray-300 text-6xl mb-4"></i>
+            <p class="text-gray-500 font-medium">Aucun ouvrage trouvé.</p>
+        </div>
+    </main>
+
+    <!-- Modale de Détails -->
+    <div id="modal-details" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-[100] backdrop-blur-sm p-4">
+        <div class="neu-card bg-[#f0f0f0] rounded-[40px] max-w-md w-full overflow-hidden relative">
+            <button onclick="fermerModale()" class="absolute top-5 right-5 text-gray-400 hover:text-red-500 z-10">
+                <i class="fas fa-times-circle text-2xl"></i>
+            </button>
+            <div id="modal-content" class="p-8"></div>
+            <div id="modal-footer" class="p-6 bg-gray-50/50 flex justify-center border-t"></div>
+        </div>
+    </div>
+
+        <script src="/src/js/session.js"></script>
+
+    <script src="/src/js/bibliotheque.js"></script>
+</body>
+</html>

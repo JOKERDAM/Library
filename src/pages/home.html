@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniLib - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+
+        body { visibility: hidden; opacity: 0; }
+        
+        .bg-olive { background-color: #556B2F; }
+        .text-olive { color: #556B2F; }
+        .neu-card {
+            background: #f0f0f0;
+            box-shadow: 10px 10px 20px #bebebe, -10px -10px 20px #ffffff;
+        }
+        /* Transition douce pour le menu */
+        .group:hover .group-hover\:block {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-olive text-white p-6 shadow-lg flex justify-between items-center">
+        <h1 class="text-2xl font-bold"><i class="fas fa-book-reader mr-2"></i>UniLib Dashboard</h1>
+        
+        <div class="flex items-center gap-4">
+            <span id="user-display" class="font-medium mr-2">Étudiant</span>
+            
+            <a href="/livres" class="hover:text-gray-200 px-3 py-2 border border-white rounded-lg transition-all text-sm">Voir les Livres</a>
+            
+            <a href="/ajouter-livre" class="bg-white text-olive px-4 py-2 rounded-lg font-bold hover:bg-gray-100 transition-all text-sm">
+                <i class="fas fa-plus-circle mr-1"></i> Ajouter Livre
+            </a>
+
+            <!-- Bouton Étudiant avec menu corrigé -->
+            <div class="relative group">
+                <button class="bg-olive border border-white px-4 py-2 rounded-lg font-bold hover:bg-white hover:text-olive transition-all text-sm">
+                    Gestion Étudiants <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                </button>
+                
+                <!-- Zone de transition invisible (pt-2 + bg-transparent) pour éviter la fermeture -->
+                <div class="absolute right-0 pt-2 w-48 bg-transparent hidden group-hover:block z-50">
+                    <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-100">
+                        <a href="/ajouter-etudiant" class="block px-4 py-3 text-gray-700 hover:bg-gray-100 border-b border-gray-100 transition-colors">
+                            <i class="fas fa-user-plus mr-2 text-olive"></i> Ajouter Étudiant
+                        </a>
+                        <button onclick="ouvrirModalSuppression()" class="w-full text-left block px-4 py-3 text-red-600 hover:bg-red-50 transition-colors">
+                            <i class="fas fa-user-slash mr-2"></i> Supprimer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Bouton de déconnexion -->
+            <button onclick="window.deconnexion()" class="flex items-center gap-2 text-red-500 font-bold hover:text-red-700 transition-colors">
+                <i class="fas fa-sign-out-alt"></i>
+                    <!-- <span>Déconnexion</span> -->
+            </button>
+        </div>
+    </nav>
+
+    <div class="p-8 max-w-7xl mx-auto">
+        <h2 class="text-3xl font-black text-gray-800 mb-8 uppercase tracking-tighter">Statistiques de la Bibliothèque</h2>
+
+        <!-- Grille de KPI -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Total -->
+            <div class="neu-card p-8 rounded-3xl border-t-4 border-olive">
+                <p class="text-gray-500 font-bold uppercase text-xs mb-2">Total Livres</p>
+                <h3 id="stat-total" class="text-5xl font-black text-olive">0</h3>
+                <i class="fas fa-layer-group text-gray-200 text-4xl float-right -mt-8"></i>
+            </div>
+
+            <!-- Disponibles -->
+            <div class="neu-card p-8 rounded-3xl border-t-4 border-green-500">
+                <p class="text-gray-500 font-bold uppercase text-xs mb-2">En Rayon</p>
+                <h3 id="stat-dispo" class="text-5xl font-black text-green-600">0</h3>
+                <i class="fas fa-check-circle text-gray-200 text-4xl float-right -mt-8"></i>
+            </div>
+
+            <!-- Message Bienvenue -->
+            <div class="bg-olive p-8 rounded-3xl text-white shadow-xl flex items-center">
+                <p class="text-lg italic font-light">"Le savoir est la seule ressource qui s'accroît quand on la partage."</p>
+            </div>
+        </div>
+
+        <!-- Section Par Type -->
+        <h3 class="text-xl font-bold text-gray-600 mb-6 uppercase tracking-widest">Répartition par catégorie</h3>
+        <div id="container-types" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Les cartes par type s'afficheront ici via JS -->
+        </div>
+    </div>
+
+        <!-- Modal de Suppression -->
+<div id="modal-delete" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] backdrop-blur-sm">
+    <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-md w-full mx-4">
+        <h3 class="text-2xl font-black text-gray-800 mb-4">Désactiver un étudiant</h3>
+        <p class="text-gray-600 mb-6 text-sm">Veuillez saisir le matricule de l'étudiant pour confirmer sa désactivation.</p>
+        
+        <input type="text" id="delete-matricule-input" 
+               class="w-full px-5 py-3 rounded-xl border-2 border-gray-100 outline-none focus:border-olive mb-6"
+               placeholder="Ex: 12345test">
+        
+        <div class="flex gap-4">
+            <button onclick="fermerModalSuppression()" class="flex-1 py-3 rounded-xl font-bold text-gray-500 hover:bg-gray-100 transition-all">Annuler</button>
+            <button onclick="confirmerSuppression()" class="flex-1 py-3 rounded-xl font-bold bg-red-600 text-white hover:bg-red-700 shadow-lg shadow-red-200 transition-all">Désactiver</button>
+        </div>
+    </div>
+</div>
+
+    <script src="/src/js/home.js"></script>
+    <script src="/src/js/delete_etu.js"></script>
+    <script src="/src/js/session.js"></script>
+
+
+
+</body>
+</html>

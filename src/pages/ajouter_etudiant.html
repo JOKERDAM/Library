@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniLib - Gestion Étudiants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Thème Vert Olive */
+        .bg-olive { background-color: #556B2F; }
+        .text-olive { color: #556B2F; }
+        .border-olive { border-color: #556B2F; }
+        
+        /* Style Neumorphique (Inspiré de -Login-Form.png) */
+        .neu-card {
+            background: #f0f0f0;
+            box-shadow: 20px 20px 60px #bebebe, 
+                        -20px -20px 60px #ffffff;
+        }
+
+        .neu-input {
+            background: #f0f0f0;
+            box-shadow: inset 6px 6px 12px #d1d1d1, 
+                        inset -6px -6px 12px #ffffff;
+            border: none;
+        }
+
+        .neu-button {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .neu-button:active {
+            transform: scale(0.95);
+            box-shadow: inset 4px 4px 8px #3e4e22;
+        }
+    </style>
+</head>
+<body class="bg-gray-200 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Bouton Retour Rapide -->
+    <a href="/home" class="absolute top-6 left-6 text-olive hover:text-gray-700 transition-colors flex items-center gap-2 font-bold">
+        <i class="fas fa-arrow-left"></i> Retour Dashboard
+    </a>
+
+    <div class="neu-card flex flex-col md:flex-row rounded-3xl overflow-hidden max-w-4xl w-full min-h-[550px]">
+        
+        <!-- Côté Gauche : Message Administratif -->
+        <div class="bg-olive md:w-2/5 p-10 flex flex-col items-center justify-center text-center text-white">
+            <h2 class="text-3xl font-bold mb-6">Gestion Étudiants</h2>
+            <div class="space-y-4 mb-8">
+                <p class="text-sm leading-relaxed">
+                    L'ajout d'un étudiant active automatiquement son accès à la bibliothèque.
+                </p>
+                <p class="text-xs opacity-80 italic">
+                    Note : Le statut est défini par défaut sur "Étudiant" et le compte est marqué comme actif dès la création.
+                </p>
+            </div>
+            <div class="bg-white/20 p-4 rounded-full">
+                <i class="fas fa-user-plus text-5xl"></i>
+            </div>
+        </div>
+
+        <!-- Côté Droit : Formulaire d'inscription -->
+        <div class="bg-gray-50 md:w-3/5 p-10 flex flex-col justify-center">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-black text-gray-800 mb-2 uppercase tracking-tighter">Inscrire un Étudiant</h1>
+                <div class="h-1 w-12 bg-olive mx-auto rounded-full"></div>
+            </div>
+
+            <form id="form-etudiant" class="space-y-5">
+                <!-- Matricule -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Matricule Universitaire</label>
+                    <input type="text" id="matricule" required
+                        class="neu-input w-full px-5 py-4 rounded-xl outline-none text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-olive/30"
+                        placeholder="Ex: 2024-IFIM-001">
+                </div>
+
+                <!-- Nom Complet -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Nom & Prénoms</label>
+                    <input type="text" id="nom_complet" required
+                        class="neu-input w-full px-5 py-4 rounded-xl outline-none text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-olive/30"
+                        placeholder="Ex: Jean Lebouama">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Email Institutionnel</label>
+                    <input type="email" id="email" required
+                        class="neu-input w-full px-5 py-4 rounded-xl outline-none text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-olive/30"
+                        placeholder="etudiant@ifim.ga">
+                </div>
+
+                <!-- Mot de Passe -->
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-400 ml-2">Mot de passe provisoire</label>
+                    <input type="password" id="password" required
+                        class="neu-input w-full px-5 py-4 rounded-xl outline-none text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-olive/30"
+                        placeholder="••••••••">
+                </div>
+
+                <!-- Bouton de validation -->
+                <button type="submit" 
+                    class="neu-button w-full bg-olive text-white font-bold py-4 rounded-xl shadow-lg hover:opacity-95 mt-4 uppercase tracking-widest">
+                    Valider l'Inscription
+                </button>
+            </form>
+
+            <p class="mt-8 text-center text-[10px] text-gray-400 uppercase tracking-widest">
+                Interface d'administration UniLib
+            </p>
+        </div>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script src="/src/js/add_user.js"></script>
+</body>
+</html>
